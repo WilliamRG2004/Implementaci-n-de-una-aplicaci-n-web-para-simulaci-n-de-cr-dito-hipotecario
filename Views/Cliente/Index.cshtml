@@ -1,0 +1,40 @@
+@model IEnumerable<CreditoMiVivienda.Web.Models.Cliente>
+
+@{
+    ViewData["Title"] = "Listado de Clientes";
+}
+
+<h1>Clientes</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nuevo Cliente</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombres</th>
+            <th>Apellidos</th>
+            <th>DNI</th>
+            <th>Ingreso Mensual</th>
+            <th>Fecha Registro</th>
+            <th></th>  <!-- columna de acciones -->
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>@c.Nombres</td>
+            <td>@c.Apellidos</td>
+            <td>@c.Dni</td>
+            <td>@c.IngresoMensual</td>
+            <td>@c.FechaRegistro.ToString("dd/MM/yyyy")</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@c.Id">Editar</a> |
+                <a asp-action="Delete" asp-route-id="@c.Id">Eliminar</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

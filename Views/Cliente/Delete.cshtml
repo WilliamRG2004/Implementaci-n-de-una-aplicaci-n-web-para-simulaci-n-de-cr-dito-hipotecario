@@ -1,0 +1,27 @@
+@model CreditoMiVivienda.Web.Models.Cliente
+@{
+    ViewData["Title"] = "Eliminar Cliente";
+}
+
+<h1>Eliminar Cliente</h1>
+
+<h3>¿Seguro que deseas eliminar este cliente?</h3>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">Nombres</dt>
+        <dd class="col-sm-10">@Model.Nombres @Model.Apellidos</dd>
+
+        <dt class="col-sm-2">DNI</dt>
+        <dd class="col-sm-10">@Model.Dni</dd>
+
+        <dt class="col-sm-2">Ingreso Mensual</dt>
+        <dd class="col-sm-10">@Model.IngresoMensual</dd>
+    </dl>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

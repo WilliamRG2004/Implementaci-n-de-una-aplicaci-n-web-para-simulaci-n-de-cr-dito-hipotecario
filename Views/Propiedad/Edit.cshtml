@@ -1,0 +1,42 @@
+@model CreditoMiVivienda.Web.Models.Propiedad
+
+@{
+    ViewData["Title"] = "Editar Propiedad";
+}
+
+<h1>Editar Propiedad</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="NombreProyecto" class="form-label"></label>
+        <input asp-for="NombreProyecto" class="form-control" />
+        <span asp-validation-for="NombreProyecto" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Distrito" class="form-label"></label>
+        <input asp-for="Distrito" class="form-control" />
+        <span asp-validation-for="Distrito" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PrecioVenta" class="form-label"></label>
+        <input asp-for="PrecioVenta" class="form-control" />
+        <span asp-validation-for="PrecioVenta" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Moneda" class="form-label"></label>
+        <input asp-for="Moneda" class="form-control" />
+        <span asp-validation-for="Moneda" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

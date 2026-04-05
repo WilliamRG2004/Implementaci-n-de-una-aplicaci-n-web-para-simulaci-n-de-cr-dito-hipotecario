@@ -1,0 +1,29 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Simulador de Crédito MiVivienda</h1>
+    <p class="lead">
+        Aplicación web para evaluar créditos hipotecarios con método francés, en soles o dólares.
+    </p>
+
+    <p class="mt-4">
+        <a class="btn btn-primary btn-lg me-2"
+           asp-controller="Simulador" asp-action="Index">
+            Ir al simulador
+        </a>
+
+        <a class="btn btn-outline-secondary btn-lg me-2"
+           asp-controller="Cliente" asp-action="Index">
+            Gestionar clientes
+        </a>
+
+        <a class="btn btn-outline-secondary btn-lg"
+           asp-controller="Propiedad" asp-action="Index">
+            Gestionar propiedades
+        </a>
+    </p>
+</div>

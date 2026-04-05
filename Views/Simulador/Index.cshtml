@@ -1,0 +1,132 @@
+@model CreditoMiVivienda.Web.Models.SimuladorCredito
+
+@{
+    ViewData["Title"] = "Simulador de Crédito";
+}
+
+<h1>Simulador de Crédito MiVivienda</h1>
+
+<form asp-action="Index" method="post">
+    <div class="mb-3">
+        <label asp-for="ClienteId" class="form-label"></label>
+        <select asp-for="ClienteId" asp-items="Model.Clientes" class="form-control">
+            <option value="">-- Seleccione un cliente --</option>
+        </select>
+        <span asp-validation-for="ClienteId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PropiedadId" class="form-label"></label>
+        <select asp-for="PropiedadId" asp-items="Model.Propiedades" class="form-control">
+            <option value="">-- Seleccione una propiedad --</option>
+        </select>
+        <span asp-validation-for="PropiedadId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Monto" class="form-label"></label>
+        <input asp-for="Monto" class="form-control" />
+        <small class="text-muted">Monto del crédito a financiar.</small>
+        <span asp-validation-for="Monto" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PlazoMeses" class="form-label"></label>
+        <input asp-for="PlazoMeses" class="form-control" />
+        <small class="text-muted">Número de meses del crédito.</small>
+        <span asp-validation-for="PlazoMeses" class="text-danger"></span>
+    </div>
+
+    <!-- 🔹 NUEVOS CAMPOS: GRACIA TOTAL Y PARCIAL -->
+    <div class="mb-3">
+        <label asp-for="MesesGraciaTotal" class="form-label"></label>
+        <input asp-for="MesesGraciaTotal" class="form-control" />
+        <small class="text-muted">Meses sin pago; los intereses se suman al saldo.</small>
+        <span asp-validation-for="MesesGraciaTotal" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="MesesGraciaParcial" class="form-label"></label>
+        <input asp-for="MesesGraciaParcial" class="form-control" />
+        <small class="text-muted">Meses pagando solo intereses, sin amortizar capital.</small>
+        <span asp-validation-for="MesesGraciaParcial" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TasaEfectivaAnual" class="form-label"></label>
+        <input asp-for="TasaEfectivaAnual" class="form-control" />
+        <small class="text-muted">Tasa efectiva anual (%). Ejemplo: 5 para 5 %.</small>
+        <span asp-validation-for="TasaEfectivaAnual" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Moneda" class="form-label"></label>
+        <select asp-for="Moneda" class="form-control">
+            <option value="PEN">PEN - Soles</option>
+            <option value="USD">USD - Dólares</option>
+        </select>
+        <span asp-validation-for="Moneda" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FechaDesembolso" class="form-label"></label>
+        <input asp-for="FechaDesembolso" class="form-control" type="date" />
+        <small class="text-muted">Fecha en la que se otorga el crédito.</small>
+        <span asp-validation-for="FechaDesembolso" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Calcular</button>
+</form>
+
+<hr />
+
+@if (Model.PlanPagos != null && Model.PlanPagos.Any())
+{
+    <h3>Resumen</h3>
+    <p>
+        Cuota mensual aproximada:
+        <strong>@Model.CuotaMensual.ToString("N2") @Model.Moneda</strong>
+    </p>
+    <p>
+        VAN del préstamo:
+        <strong>@Model.Van.ToString("N2") @Model.Moneda</strong>
+    </p>
+    <p>
+        TIR del préstamo:
+        <strong>@Model.Tir.ToString("N2") %</strong>
+    </p>
+
+    <h3>Plan de pagos (método francés)</h3>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Fecha</th>
+                <th>Saldo inicial</th>
+                <th>Cuota</th>
+                <th>Interés</th>
+                <th>Amortización</th>
+                <th>Saldo final</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.PlanPagos)
+        {
+            <tr>
+                <td>@item.NumeroCuota</td>
+                <td>@item.FechaPago.ToString("dd/MM/yyyy")</td>
+                <td>@item.SaldoInicial.ToString("N2")</td>
+                <td>@item.Cuota.ToString("N2")</td>
+                <td>@item.Interes.ToString("N2")</td>
+                <td>@item.Amortizacion.ToString("N2")</td>
+                <td>@item.SaldoFinal.ToString("N2")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

@@ -1,0 +1,41 @@
+@model IEnumerable<CreditoMiVivienda.Web.Models.SimulacionHistorial>
+
+@{
+    ViewData["Title"] = "Historial de simulaciones";
+}
+
+<h1>Historial de simulaciones</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Fecha</th>
+            <th>Cliente</th>
+            <th>Propiedad</th>
+            <th>Monto</th>
+            <th>Plazo</th>
+            <th>Tasa EA (%)</th>
+            <th>VAN</th>
+            <th>TIR (%)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.FechaSimulacion.ToString("dd/MM/yyyy HH:mm")</td>
+            <td>@s.Cliente</td>
+            <td>@s.Propiedad</td>
+            <td>@s.Monto.ToString("N2") @s.Moneda</td>
+            <td>@s.PlazoMeses</td>
+            <td>@s.TasaEfectivaAnual.ToString("N2")</td>
+            <td>@s.Van.ToString("N2") @s.Moneda</td>
+            <td>@s.Tir.ToString("N2")</td>
+            <td>
+                <a asp-action="Delete" asp-route-id="@s.Id">Eliminar</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

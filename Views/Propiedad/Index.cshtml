@@ -1,0 +1,38 @@
+@model IEnumerable<CreditoMiVivienda.Web.Models.Propiedad>
+
+@{
+    ViewData["Title"] = "Propiedades";
+}
+
+<h1>Propiedades</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Nueva Propiedad</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre del Proyecto</th>
+            <th>Distrito</th>
+            <th>Precio Venta</th>
+            <th>Moneda</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+        <tr>
+            <td>@item.NombreProyecto</td>
+            <td>@item.Distrito</td>
+            <td>@item.PrecioVenta</td>
+            <td>@item.Moneda</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
